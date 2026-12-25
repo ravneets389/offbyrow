@@ -1,0 +1,37 @@
+{
+  "name": "offbyrow",
+  "version": "0.1.0",
+  "description": "Crash-test a spreadsheet: find the mistakes, recalculate with each one fixed, and rank them by how far your totals move.",
+  "type": "module",
+  "bin": {
+    "offbyrow": "bin/offbyrow.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./formula": "./src/formula.js",
+    "./engine": "./src/engine.js"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node bench/run.js"
+  },
+  "keywords": [
+    "spreadsheet",
+    "excel",
+    "xlsx",
+    "audit",
+    "lint",
+    "formula",
+    "ci"
+  ],
+  "license": "MIT"
+}

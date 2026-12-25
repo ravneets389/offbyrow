@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Offbyrow: find Excel mistakes and what they cost your totals</title>
+<meta name="claude:search" content="Offbyrow crash-tests an Excel spreadsheet. A person drops in an .xlsx file and the page finds likely formula mistakes, recalculates with each one fixed, and shows how far the final figures move. Yellow result panel, switches for each fix, small sheet excerpts. Also called a spreadsheet checker, formula audit or Excel linter.">
+<meta name="description" content="Free Excel checker. Finds likely mistakes in an .xlsx file and shows how far each one moves your totals. Runs in your browser, nothing is uploaded.">
+<link rel="stylesheet" href="./web/style.css">
+<!--head-->
+</head>
+<body data-samples="camp salary shop">
+<header class="top"><div class="in">
+  <h1>What is your spreadsheet getting wrong?</h1>
+  <p>Drop in an Excel file. This finds likely mistakes, recalculates with each one fixed, and shows how far your final figures move. The file is read on this device and never uploaded.</p>
+  <div class="pick"><input type="file" id="file" accept=".xlsx,.xlsm"><label class="btn main" for="file">Check an Excel file</label></div>
+  <div class="tabs" id="samples"><span>Or try an example:</span></div>
+</div></header>
+
+<section class="key" aria-live="polite"><div class="in" id="key"><p class="what">Checking the example…</p></div></section>
+
+<main class="in finds" id="finds"></main>
+
+<section class="about"><div class="in">
+  <div><h2>What it looks for</h2><ul>
+    <li>Totals that miss a row or column</li><li>A number typed over a formula</li><li>One formula that differs from its neighbours</li><li>A copied formula that slid off its rate cell</li>
+    <li>Numbers stored as text, so totals skip them</li><li>Subtotals counted twice</li><li>Formulas that point at an empty cell</li><li>The first cell behind a chain of #REF! or #DIV/0! errors</li></ul></div>
+  <div><h2>What it cannot tell you</h2>
+    <p>It cannot know what you meant. A wrong price typed neatly in the right cell looks correct, and an odd formula may be deliberate. Treat each result as a question to check, not a verdict.</p>
+    <p>An effect is only shown when the page first reproduced your saved figures exactly. When it could not, for example because of links to other files, it says so and gives no number.</p></div>
+  <div class="score"><h2>How often it is right</h2>
+    <p>Share of test files where it named the faulty cell. The test was written by someone who could not see how detection works:</p>
+    <div class="bar" style="--v:84%"><span>One mistake planted in a realistic workbook</span><b>84%</b><small>403 files</small></div>
+    <div class="bar" style="--v:56%"><span>One mistake planted in a research corpus</span><b>56%</b><small>150 files</small></div>
+    <div class="bar" style="--v:27%"><span>Real errors in Enron's own spreadsheets</span><b>27%</b><small>26 files</small></div>
+    <div class="bar" style="--v:2%"><span>Students' engineering exercises with real errors</span><b>2%</b><small>119 files</small></div>
+    <p>Real errors are often wrong logic or wrong inputs, which no pattern check can see.</p><p>A separate reviewer then wrote 50 correct workbooks: 2 raised a false alarm. Of 40 slips they planted, 29 were found, and 26 of those 29 fixes gave the right total. The causes of the other three have since been fixed.</p></div>
+</div></section>
+<!--links-->
+<script type="module" src="./web/app.js"></script>
+</body>
+</html>
