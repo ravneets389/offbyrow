@@ -25,7 +25,7 @@ test('site builds with working links and no way to send a file out', () => {
   execFileSync(process.execPath, ['site/build.mjs', '--url', 'http://you.github.io/offbyrow/'], { cwd: new URL('..', import.meta.url) });
   for (const p of ['', ...GUIDES.map((g) => g.slug + '/')]) {
     const base = new URL(`../dist/${p}`, import.meta.url), html = readFileSync(new URL('index.html', base), 'utf8');
-    assert.match(html, /connect-src 'none'/); assert.ok(html.includes(`rel="canonical" href="https://you.github.io/offbyrow/${p}"`)); assert.ok(!html.includes('<!--'), 'unfilled placeholder');
+    assert.match(html, /connect-src 'none'/); assert.equal(html.split('https://github.com/ravneets389"').length - 1, 2, `${p}: author link at top and bottom`); assert.ok(html.includes(`rel="canonical" href="https://you.github.io/offbyrow/${p}"`)); assert.ok(!html.includes('<!--'), 'unfilled placeholder');
     for (const [, u] of html.matchAll(/(?:href|src)="(\.[^"]*)"/g)) { const t = new URL(u, base); assert.ok(existsSync(u.endsWith('/') ? new URL('index.html', t) : t), `${p}: ${u}`); }
   }
 });

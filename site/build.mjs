@@ -21,13 +21,16 @@ const head = (title, description, path) => `<meta http-equiv="Content-Security-P
 <link rel="icon" href="data:,">
 <meta property="og:type" content="website"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">${SITE ? `
 <link rel="canonical" href="${SITE}/${path}"><meta property="og:url" content="${SITE}/${path}"><meta property="og:image" content="${SITE}/og.png"><meta name="twitter:card" content="summary_large_image">` : ''}`.replace("img-src 'self'", "img-src 'self' data:");
+const AUTHOR = 'ravneets389', REPO = `https://github.com/${AUTHOR}/offbyrow`;
+const bar = (up) => `<div class="bar-top"><a class="home" href="${up}">Offbyrow</a><a href="https://github.com/${AUTHOR}" rel="me author">GitHub: ${AUTHOR}</a></div>`;
 const links = (up, skip) => `<nav class="in links" aria-label="Guides"><h2>${skip ? 'Other quiet Excel mistakes' : 'Fix it yourself'}</h2><ul>${GUIDES.filter((g) => g.slug !== skip).map((g) => `<li><a href="${up}${g.slug}/">${esc(g.link)}</a></li>`).join('')}</ul>
-<p>Your file is read inside this page and is never sent anywhere.${GOATCOUNTER ? ' This site counts visits and how many files are checked, without cookies. Nothing about your file is included.' : ''}</p></nav>`;
+<p>Your file is read inside this page and is never sent anywhere.${GOATCOUNTER ? ' This site counts visits and how many files are checked, without cookies. Nothing about your file is included.' : ''}</p>
+<p>Made by <a href="https://github.com/${AUTHOR}">${AUTHOR}</a>. <a href="${REPO}">See the code on GitHub</a>.</p></nav>`;
 
 const home = readFileSync(new URL('index.html', root), 'utf8');
 const pick = (re, what) => { const m = re.exec(home); if (!m) throw new Error(`index.html: ${what} not found`); return m; };
 const homeTitle = pick(/<title>(.*?)<\/title>/, 'title')[1], homeDesc = pick(/name="description" content="(.*?)"/, 'description')[1];
-writeFileSync(new URL('index.html', dist), home.replace('<!--head-->', head(homeTitle, homeDesc, '')).replace('<!--links-->', links('./', null)));
+writeFileSync(new URL('index.html', dist), home.replace('<!--head-->', head(homeTitle, homeDesc, '')).replace('<!--links-->', links('./', null)).replace('<header class="top"><div class="in">', (m) => m + '\n  ' + bar('./')));
 
 for (const g of GUIDES) {
   mkdirSync(new URL(`${g.slug}/`, dist));
@@ -43,7 +46,7 @@ ${head(g.title, g.description, `${g.slug}/`)}
 </head>
 <body data-samples="${g.sample}">
 <header class="top"><div class="in">
-  <a class="home" href="../">Offbyrow</a>
+  ${bar('../')}
   <h1>${esc(g.h1)}</h1>
   <p class="lead">${g.lead}</p>
 </div></header>
